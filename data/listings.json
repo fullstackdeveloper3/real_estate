@@ -1,0 +1,22 @@
+[
+  {
+    "id": "7a334f40-1a74-44bb-a199-9fceee5f7a46",
+    "title": "sadfsadfsadf",
+    "listingType": "rent",
+    "price": "24234234",
+    "description": "sd;kfsa'kdfgewq;lig3;fg",
+    "email": "asdfsadf@horger.com",
+    "phone": "34234",
+    "image": "/uploads/home-1764002432168.jpg"
+  },
+  {
+    "id": "9dfa5c25-80a4-45a3-96fa-c35804829b83",
+    "title": "House",
+    "listingType": "sale",
+    "price": "4500000",
+    "description": "a;skdjf;sldjf;lwjdf",
+    "email": "abdullah@syfan.com",
+    "phone": "+9647738327072",
+    "image": "/uploads/home-1764005253694.jpg"
+  }
+]

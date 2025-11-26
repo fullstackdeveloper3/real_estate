@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <div class="form-container">
+        <h1 style="margin-bottom: 20px;">Post Your Property</h1>
+        
+        <% if(typeof msg != 'undefined') { %>
+            <div class="alert-danger"><%= msg %></div>
+        <% } %>
+
+        <form action="/add" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">Property Title</label>
+                <input type="text" name="title" id="title" class="form-control" required placeholder="e.g. Modern Apartment in City Center">
+            </div>
+            <div class="form-group">
+                <label style="margin-bottom: 10px;">Listing Type</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="listingType" value="sale" checked>
+                        <span>For Sale</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="listingType" value="rent">
+                        <span>For Rent</span>
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="price">Price ($)</label>
+                <input type="text" name="price" id="price" class="form-control" required placeholder="e.g. 450,000">
+            </div>
+            <div class="form-group">
+                <label for="email">Contact Email</label>
+                <input type="email" name="email" id="email" class="form-control" required placeholder="e.g. agent@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Contact Phone Number</label>
+                <input type="tel" name="phone" id="phone" class="form-control" required placeholder="e.g. +1 555-0192">
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea name="description" id="description" rows="5" class="form-control" required placeholder="Tell us about the property details..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Property Image (JPG/PNG)</label>
+                <input type="file" name="image" id="image" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Post Property</button>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <h1 style="margin-top: 30px;">Available Properties</h1>
+    <p style="color: var(--text-muted);">Check out the latest listings from our community. Click on a property for more details.</p>
+
+    <div class="listings-grid">
+        <% if (listings.length > 0) { %>
+            <% listings.forEach(function(listing) { %>
+                <a href="/listings/<%= listing.id %>" class="listing-card-link">
+                    <div class="listing-card">
+                        
+                        <div class="listing-image-container">
+                            <span class="badge badge-<%= listing.listingType %>">
+                                <%= listing.listingType === 'sale' ? 'For Sale' : 'For Rent' %>
+                            </span>
+                            
+                            <img src="<%= listing.image %>" alt="<%= listing.title %>" class="listing-img">
+                        </div>
+
+                        <div class="listing-details">
+                            <h3><%= listing.title %></h3>
+                            <span class="listing-price">$<%= listing.price %></span>
+                            <p class="listing-desc"><%= listing.description.substring(0, 100) %>...</p>
+                            <div class="listing-contact-info">
+                                <p><span class="orange-text icon">✉</span> <%= listing.email %></p>
+                                <p><span class="orange-text icon">☎</span> <%= listing.phone %></p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            <% }); %>
+        <% } else { %>
+            <p>No listings available currently. Be the first to post!</p>
+        <% } %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

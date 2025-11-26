@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Dream Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <img src="Screenshot_From_2025-11-25_14-17-12-removebg-preview.png" width="120" alt="Dream Home Logo" />
+            </div>
+            <ul>
+                <li><a href="/" class="<%= title == 'Home' ? 'active' : '' %>">Home</a></li>
+                <li><a href="/listings" class="<%= title == 'View Properties' ? 'active' : '' %>">Properties</a></li>
+                <li><a href="/add" class="<%= title == 'Add Property' ? 'active' : '' %>">Post Your Home</a></li>
+                <li><a href="#" class="btn-login">Log in</a></li>
+            </ul>
+        </nav>
+    </div>

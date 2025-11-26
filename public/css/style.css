@@ -1,0 +1,486 @@
+:root {
+    --primary-dark: turquoise;
+    --secondary-dark: #ffffff;
+    --accent-orange: gold;
+    --text-light: white;
+    --text-muted: black;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Ensure images don't overflow their containers */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scrollbar on small screens if content slightly bleeds */
+}
+
+/* Container - Made slightly more responsive base width */
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Navigation --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    flex-wrap: wrap; /* Allow wrapping on medium screens */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+.logo-icon { color: var(--accent-orange); margin-right: 10px;}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li { margin-left: 30px; }
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: color 0.3s;
+    white-space: nowrap; /* Keep links on one line */
+}
+
+nav ul li a:hover, nav ul li a.active { color: var(--accent-orange); }
+
+.btn-login {
+    border: 1px solid var(--accent-orange);
+    padding: 8px 20px;
+    border-radius: 5px;
+    color: var(--accent-orange);
+}
+
+/* --- Hero Section (Home Page) --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 0;
+    min-height: 80vh; /* Use viewport height */
+}
+
+.hero-content { flex: 1; padding-right: 50px; }
+
+.tagline {
+    background-color: var(--accent-orange);
+    color: var(--primary-dark);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.orange-text { color: var(--accent-orange); }
+
+.hero-content p { color: var(--text-muted); margin-bottom: 30px; max-width: 400px;}
+
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; }
+
+.btn-primary {
+    background-color: var(--accent-orange);
+    color: var(--primary-dark);
+    padding: 15px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: inline-block;
+    text-align: center;
+}
+.btn-primary:hover { background-color: #d4883b; }
+
+.price-tag { margin-left: 30px; }
+.price-lbl { display: block; font-size: 0.9rem; color: var(--text-muted); }
+.price-val { font-size: 1.5rem; font-weight: bold; white-space: nowrap;}
+
+.hero-image-container {
+    flex: 1;
+    height: 600px;
+    background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width%3D%22100%25%22 height%3D%22100%25%22 viewBox%3D%220 0 100 100%22 preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cpattern id%3D%22grid%22 width%3D%228%22 height%3D%228%22 patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath d%3D%22M 8 0 L 0 0 0 8%22 fill%3D%22none%22 stroke%3D%22%23aaaaaa%22 stroke-width%3D%221%22 opacity%3D%220.5%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect width%3D%22100%25%22 height%3D%22100%25%22 fill%3D%22url(%23grid)%22%2F%3E%3C%2Fsvg%3E');
+    background-color: #ccc;
+    -webkit-mask-image: url(https://i.imgur.com/9QyQ3fQ.png);
+    mask-image: url(https://i.imgur.com/9QyQ3fQ.png);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+
+/* --- Listings Page & Grid --- */
+.listings-grid {
+    display: grid;
+    /* Adjusted minmax for better mobile fit */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 50px 0;
+}
+
+.listing-card {
+    background-color: #003833;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-img {
+    width: 100%;
+    height: 220px; /* Slightly taller */
+    object-fit: cover;
+}
+
+.listing-details { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+.listing-details h3 { margin-bottom: 10px; color: var(--accent-orange);}
+.listing-price { font-size: 1.25rem; font-weight: bold; margin-bottom: 15px; display: block;}
+.listing-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1; }
+.listing-contact { font-size: 0.9rem; color: var(--text-light); font-weight: bold; margin-top: auto;}
+
+/* --- Add Listing Form --- */
+.form-container {
+    background-color: var(--secondary-dark);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 600px;
+    /* Center form horizontally */
+    margin: 50px auto; 
+    width: 100%;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; color: var(--accent-orange);}
+.form-control {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-dark);
+    border: 1px solid #333;
+    color: var(--text-light);
+    border-radius: 5px;
+}
+.form-control:focus { outline: none; border-color: var(--accent-orange); }
+input[type="file"] { padding: 10px 0; }
+.alert-danger { color: #ff6b6b; margin-bottom: 20px; }
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    color: var(--text-muted);
+    border-top: 1px solid #333;
+}
+
+/* --- Updates for Clickable Cards --- */
+
+/* Remove default link styling from the wrapping anchor tag */
+a.listing-card-link {
+    text-decoration: none;
+    color: inherit; /* Inherit text color from parent */
+    display: block; /* Ensure the anchor wraps the whole block */
+    transition: transform 0.3s;
+}
+
+/* Move hover effect to the anchor link */
+a.listing-card-link:hover {
+    transform: translateY(-5px);
+}
+
+/* --- New Detail Page Styles --- */
+
+.detail-container {
+    background-color: black;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.detail-image {
+    width: 100%;
+    /* Bigger height for detail view */
+    height: 500px; 
+    object-fit: cover;
+}
+
+.detail-content {
+    padding: 40px;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.detail-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    flex: 1;
+    min-width: 300px;
+    margin-right: 20px;
+}
+
+.detail-price {
+    font-size: 2rem;
+    color: var(--accent-orange);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.detail-contact-box {
+    background-color: #133d39;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-orange);
+    margin-bottom: 30px;
+}
+
+.detail-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+    /* Preserve line breaks entered in the textarea */
+    white-space: pre-wrap; 
+}
+
+/* Responsive fix for detail header on small screens */
+@media (max-width: 768px) {
+    .detail-image {
+        height: 300px;
+    }
+    .detail-header {
+        flex-direction: column;
+    }
+    .detail-price {
+        margin-top: 10px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* Tablet and smaller (approx 768px width and below) */
+@media (max-width: 768px) {
+    
+    /* Navigation: Stack links vertically */
+    nav {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+    
+    .logo { margin-bottom: 20px; }
+
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+
+    nav ul li {
+        margin-left: 0;
+        margin-bottom: 15px;
+        width: 100%;
+    }
+    
+    nav ul li a { display: block; padding: 5px; }
+
+    /* Hero Section: Stack content and image */
+    .hero {
+        flex-direction: column;
+        padding: 30px 0;
+        text-align: center;
+        min-height: auto; /* Remove minimum height constraint */
+    }
+
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 40px;
+        width: 100%;
+        max-width: none;
+    }
+
+    .hero-content h1 { font-size: 3rem; }
+    .hero-content p { margin-left: auto; margin-right: auto; }
+
+    .hero-actions { justify-content: center; }
+    .price-tag { margin-top: 20px; margin-left: 0; }
+
+    .hero-image-container {
+        width: 100%;
+        height: 400px; /* Shorter height on mobile */
+        flex: none;
+    }
+
+    /* Form Adjustments */
+    .form-container {
+        padding: 25px;
+        margin: 30px auto;
+    }
+
+    /* Grid Adjustments */
+    .listings-grid { gap: 20px; padding: 30px 0;}
+}
+
+/* Mobile Phones (Small, under 480px) */
+@media (max-width: 480px) {
+    
+    .hero-content h1 { font-size: 2.5rem; }
+    
+    .btn-primary {
+        width: 100%; /* Full width buttons on small phones */
+        padding: 12px;
+    }
+
+    /* Ensure grid goes to 1 column on very small screens */
+    .listings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Add to the bottom of public/css/style.css */
+
+/* Styling for the new contact info on the main grid cards */
+.listing-contact-info {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+.listing-contact-info p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+
+/* Styling for the new contact box on the detail page */
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+/* Make email and phone links white, but orange on hover */
+.contact-item a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.contact-item a:hover {
+    color: var(--accent-orange);
+}
+
+/* Helper for the little icons */
+.icon {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.back-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    color: white;
+    background-color: var(--accent-orange);
+    width: fit-content;
+    padding: 10px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+/* --- New Listing Type Styles --- */
+
+/* Styling radio buttons in the add form */
+.radio-group {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    background: var(--primary-dark);
+    border-radius: 5px;
+    border: 1px solid #333;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-label input {
+    margin-right: 10px;
+    accent-color: var(--accent-orange); /* Makes the radio dot orange */
+}
+
+/* Styling the Badges on listing cards */
+
+/* We need position:relative on the container so the absolute badge sits inside it */
+.listing-image-container {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+/* Orange for Sale */
+.badge-sale {
+    background-color: var(--accent-orange);
+    color: var(--primary-dark);
+}
+
+/* A distinct Blue for Rent so it stands out from Sale */
+.badge-rent {
+    background-color: #3498db;
+    color: white;
+}

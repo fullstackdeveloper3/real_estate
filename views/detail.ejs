@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+    <a href="/listings" class="back-link">
+        &larr; Back to all listings
+    </a>
+
+    <div class="detail-container">
+        <img src="<%= listing.image %>" alt="<%= listing.title %>" class="detail-image">
+        <div class="detail-content">
+            
+            <div style="margin-bottom: 15px;">
+                <span class="badge badge-<%= listing.listingType %>" style="position: static;">
+                    <%= listing.listingType === 'sale' ? 'For Sale' : 'For Rent' %>
+                </span>
+            </div>
+
+            <div class="detail-header">
+                <h1><%= listing.title %></h1>
+                <span class="detail-price">$<%= listing.price %></span>
+            </div>
+            <div class="detail-contact-box">
+                <h3 style="color: var(--accent-orange); margin-bottom: 15px; margin-top:0;">Seller Contact</h3>
+                
+                <div class="contact-item">
+                    <span class="orange-text icon">✉</span>
+                    <a href="mailto:<%= listing.email %>"><%= listing.email %></a>
+                </div>
+                <div class="contact-item">
+                    <span class="orange-text icon">☎</span>
+                    <a href="tel:<%= listing.phone %>"><%= listing.phone %></a>
+                </div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #333; margin: 30px 0;">
+
+            <h2>Property Description</h2>
+            <p class="detail-description"><%= listing.description %></p>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
